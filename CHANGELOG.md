@@ -1,3 +1,5 @@
+## v1.2.2 - 2025-06-12
+- fix: append changelog to top of file (Chris Blakey)
 ## v1.2.0 - 2025-06-12
 - feat: added changelog generation to tag release (Chris Blakey)
 ## v1.2.1 - 2025-06-12
