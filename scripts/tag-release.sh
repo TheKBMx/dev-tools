@@ -19,6 +19,7 @@ git add VERSION
 # Generate changelog
 TEMP_CHANGELOG=$(mktemp)
 echo "## v$VERSION - $(date +%Y-%m-%d)" > "$TEMP_CHANGELOG"
+echo "" >> "$TEMP_CHANGELOG"
 git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> "$TEMP_CHANGELOG"
 echo "" >> "$TEMP_CHANGELOG"
 cat CHANGELOG.md >> "$TEMP_CHANGELOG"
