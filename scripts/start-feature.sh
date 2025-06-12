@@ -1,12 +1,14 @@
 #!/bin/bash
 set -e
 
-if [ -z "$1" ]; then
-  echo "Feature name required. Usage: make start-feature name=your-feature"
+FEATURE="$1"
+
+if [ -z "$FEATURE" ]; then
+  echo "Feature name required. Usage: make start-feature your-feature"
   exit 1
 fi
 
 git checkout main
 git pull origin main
-git checkout -b feature/$1
-echo "Created and switched to feature/$1"
+git checkout -b feature/$FEATURE
+echo "Created and switched to feature/$FEATURE"

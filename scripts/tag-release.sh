@@ -1,13 +1,25 @@
 #!/bin/bash
 set -e
 
-if [ -z "$1" ]; then
-  echo "Version required. Usage: make tag-release version=1.2.3"
+VERSION="$1"
+
+if [ -z "$VERSION" ]; then
+  echo "Usage: make tag-release 1.2.3"
   exit 1
 fi
 
+# Checkout main and update
 git checkout main
 git pull origin main
-git tag -a v$1 -m "Release v$1"
-git push origin v$1
-echo "Tagged release v$1"
+
+# Write to VERSION file
+echo "$VERSION" > VERSION
+git add VERSION
+git commit -m "chore: bump version to $VERSION"
+
+# Tag and push
+git tag -a "v$VERSION" -m "Release v$VERSION"
+git push origin main
+git push origin "v$VERSION"
+
+echo "✅ Tagged and pushed release v$VERSION, VERSION file updated"
