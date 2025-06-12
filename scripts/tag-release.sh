@@ -17,9 +17,12 @@ echo "$VERSION" > VERSION
 git add VERSION
 
 # Generate changelog
-echo "## v$VERSION - $(date +%Y-%m-%d)" >> CHANGELOG.md
-git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> CHANGELOG.md
-echo "" >> CHANGELOG.md
+TEMP_CHANGELOG=$(mktemp)
+echo "## v$VERSION - $(date +%Y-%m-%d)" > "$TEMP_CHANGELOG"
+git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> "$TEMP_CHANGELOG"
+echo "" >> "$TEMP_CHANGELOG"
+cat CHANGELOG.md >> "$TEMP_CHANGELOG"
+mv "$TEMP_CHANGELOG" CHANGELOG.md
 
 git add CHANGELOG.md
 git commit -m "chore: release v$VERSION"
