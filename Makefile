@@ -1,13 +1,18 @@
 .PHONY: start-feature finish-feature tag-release
 
 start-feature:
-	@./scripts/start-feature.sh $(name)
+	@./scripts/start-feature.sh $(word 2, $(MAKECMDGOALS))
 
 finish-feature:
-	@./scripts/finish-feature.sh $(name)
+	@./scripts/finish-feature.sh $(word 2, $(MAKECMDGOALS))
 
 tag-release:
-	@./scripts/tag-release.sh $(version)
+	@./scripts/tag-release.sh $(word 2, $(MAKECMDGOALS))
 
 update-dev-tools:
 	@./scripts/update-dev-tools.sh
+
+# This is a catch-all target that does nothing.
+# It's used to prevent make from running the default target.
+%:
+	@:
