@@ -8,18 +8,25 @@ if [ -z "$VERSION" ]; then
   exit 1
 fi
 
-# Checkout main and update
+# Checkout main
 git checkout main
 git pull origin main
 
-# Write to VERSION file
+# Write version
 echo "$VERSION" > VERSION
 git add VERSION
-git commit -m "chore: bump version to $VERSION"
+
+# Generate changelog
+echo "## v$VERSION - $(date +%Y-%m-%d)" >> CHANGELOG.md
+git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> CHANGELOG.md
+echo "" >> CHANGELOG.md
+
+git add CHANGELOG.md
+git commit -m "chore: release v$VERSION"
 
 # Tag and push
 git tag -a "v$VERSION" -m "Release v$VERSION"
 git push origin main
 git push origin "v$VERSION"
 
-echo "✅ Tagged and pushed release v$VERSION, VERSION file updated"
+echo "✅ Tagged v$VERSION, updated VERSION and CHANGELOG.md"
