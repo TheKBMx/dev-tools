@@ -1,3 +1,7 @@
+## v1.2.4 - 2025-06-12
+
+- fix: change the output format added extra line (Chris Blakey)
+
 ## v1.2.3 - 2025-06-12
 
 - fix: change the output format for the changelog (Chris Blakey)
