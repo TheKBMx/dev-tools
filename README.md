@@ -6,17 +6,17 @@ This repository contains shared developer tooling used across multiple services,
 
 The shared `Makefile` provides the following targets:
 
-### `make start-feature name=your-feature-name`
+### `make start-feature your-feature-name`
 
 - Creates a new `feature/your-feature-name` branch from `main`
 - Switches to the new branch
 
-### `make finish-feature name=your-feature-name`
+### `make finish-feature your-feature-name`
 
 - Merges `feature/your-feature-name` into `qa`
 - Pushes the update to remote
 
-### `make tag-release version=1.2.3`
+### `make tag-release 1.2.3`
 
 - Tags the current `main` branch with a SemVer version
 - Pushes the tag to the remote repository
