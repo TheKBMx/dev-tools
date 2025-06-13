@@ -1,3 +1,7 @@
+## v1.3.0 - 2025-06-13
+
+- feat: added scripts for hotfixes (Chris Blakey)
+
 ## v1.2.4 - 2025-06-12
 
 - fix: change the output format added extra line (Chris Blakey)
