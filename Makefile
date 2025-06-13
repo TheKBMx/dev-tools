@@ -9,6 +9,12 @@ finish-feature:
 tag-release:
 	@./scripts/tag-release.sh $(word 2, $(MAKECMDGOALS))
 
+start-hotfix:
+	@./scripts/start-hotfix.sh $(word 2, $(MAKECMDGOALS))
+
+finish-hotfix:
+	@./scripts/finish-hotfix.sh $(word 2, $(MAKECMDGOALS))
+
 update-dev-tools:
 	@./scripts/update-dev-tools.sh
 

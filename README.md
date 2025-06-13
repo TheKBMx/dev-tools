@@ -21,6 +21,16 @@ The shared `Makefile` provides the following targets:
 - Tags the current `main` branch with a SemVer version
 - Pushes the tag to the remote repository
 
+### `make start-hotfix fix-name`
+
+- Creates a new `hotfix/fix-name` branch from `main`
+- Switches to the new branch
+
+### `make finish-hotfix fix-name`
+
+- Merges `hotfix/fix-name` into `main` and `qa`
+- Pushes the update to remote
+
 ### `make update-dev-tools`
 
 - Updates the dev-tools submodule locally

@@ -12,4 +12,5 @@ git checkout qa
 git pull origin qa
 git merge --no-ff feature/$FEATURE -m "Merge feature/$FEATURE"
 git push origin qa
-echo "Merged feature/$FEATURE into qa"
+
+echo "✅ Merged feature/$FEATURE into qa"

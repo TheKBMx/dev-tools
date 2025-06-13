@@ -11,4 +11,5 @@ fi
 git checkout main
 git pull origin main
 git checkout -b feature/$FEATURE
-echo "Created and switched to feature/$FEATURE"
+
+echo "✅  Created and switched to feature/$FEATURE"
