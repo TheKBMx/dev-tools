@@ -1,3 +1,7 @@
+## v1.4.1 - 2025-06-18
+
+- fix: corrected README.md (Chris Blakey)
+
 ## v1.4.0 - 2025-06-18
 
 - merge feature/auto-increment-version (Chris Blakey)
