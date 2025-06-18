@@ -7,7 +7,7 @@ finish-feature:
 	@./scripts/finish-feature.sh $(word 2, $(MAKECMDGOALS))
 
 tag-release:
-	@./scripts/tag-release.sh $(word 2, $(MAKECMDGOALS))
+	@./scripts/tag-release.sh
 
 start-hotfix:
 	@./scripts/start-hotfix.sh $(word 2, $(MAKECMDGOALS))
