@@ -1,3 +1,8 @@
+## v1.4.0 - 2025-06-18
+
+- merge feature/auto-increment-version (Chris Blakey)
+- feat: added auto increment of version number (Chris Blakey)
+
 ## v1.3.0 - 2025-06-13
 
 - feat: added scripts for hotfixes (Chris Blakey)
