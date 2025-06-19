@@ -1,3 +1,7 @@
+## v1.5.2 - 2025-06-19
+
+- fix: updated commit message for updating submodule (Chris Blakey)
+
 ## v1.5.1 - 2025-06-19
 
 - fix: updated qa branch name in finish-hotfix (Chris Blakey)
