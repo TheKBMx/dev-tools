@@ -13,9 +13,9 @@ git pull origin main
 git merge --no-ff hotfix/$HOTFIX_NAME -m "Merge hotfix/$HOTFIX_NAME into main"
 git push origin main
 
-git checkout release/qa
-git pull origin release/qa
-git merge --no-ff hotfix/$HOTFIX_NAME -m "Merge hotfix/$HOTFIX_NAME into release/qa"
-git push origin release/qa
+git checkout qa
+git pull origin qa
+git merge --no-ff hotfix/$HOTFIX_NAME -m "Merge hotfix/$HOTFIX_NAME into qa"
+git push origin qa
 
-echo "✅ Merged hotfix/$HOTFIX_NAME into main and release/qa"
+echo "✅ Merged hotfix/$HOTFIX_NAME into main and qa"
