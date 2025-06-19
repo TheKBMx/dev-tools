@@ -1,3 +1,7 @@
+## v1.4.2 - 2025-06-19
+
+- fix: updated git add command and make file (Chris Blakey)
+
 ## v1.4.1 - 2025-06-18
 
 - fix: corrected README.md (Chris Blakey)
