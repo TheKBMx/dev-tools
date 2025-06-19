@@ -1,3 +1,8 @@
+## v1.5.0 - 2025-06-19
+
+- fix: updated permissions for new scripts (Chris Blakey)
+- feat: added make release for prod deployment (Chris Blakey)
+
 ## v1.4.3 - 2025-06-19
 
 - fix: for scripts not being called in correct directory (Chris Blakey)
