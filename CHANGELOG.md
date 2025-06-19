@@ -1,3 +1,7 @@
+## v1.4.3 - 2025-06-19
+
+- fix: for scripts not being called in correct directory (Chris Blakey)
+
 ## v1.4.2 - 2025-06-19
 
 - fix: updated git add command and make file (Chris Blakey)
