@@ -1,4 +1,4 @@
-.PHONY: start-feature finish-feature tag-release
+.PHONY: start-feature finish-feature tag-release start-hotfix finish-hotfix update-dev-tools
 
 start-feature:
 	@./scripts/start-feature.sh $(word 2, $(MAKECMDGOALS))

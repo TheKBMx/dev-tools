@@ -45,7 +45,7 @@ In each service repo:
 1. Add this repo as a submodule:
 
    ```bash
-   git submodule add git@github.com:TheKBMx/dev-tools.git .dev-tools
+   git submodule add https://github.com/TheKBMx/dev-tools.git .dev-tools
    ```
 
 2. Include the shared Makefile in your project Makefile:
