@@ -16,6 +16,14 @@ The shared `Makefile` provides the following targets:
 - Merges `feature/your-feature-name` into `qa`
 - Pushes the update to remote
 
+### `make release`
+
+- Merges qa into main
+- Tags the current `main` branch with a SemVer version
+- Version is auto updated based on the current version
+- Must select what type of release it is for correct version.
+- Pushes the release and tag to the remote repository
+
 ### `make tag-release`
 
 - Tags the current `main` branch with a SemVer version

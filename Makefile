@@ -6,6 +6,9 @@ start-feature:
 finish-feature:
 	@.dev-tools/scripts/finish-feature.sh $(word 2, $(MAKECMDGOALS))
 
+release:
+	@.dev-tools/scripts/release.sh
+
 tag-release:
 	@.dev-tools/scripts/tag-release.sh
 
