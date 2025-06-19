@@ -1,3 +1,7 @@
+## v1.5.1 - 2025-06-19
+
+- fix: updated qa branch name in finish-hotfix (Chris Blakey)
+
 ## v1.5.0 - 2025-06-19
 
 - fix: updated permissions for new scripts (Chris Blakey)
