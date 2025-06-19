@@ -19,8 +19,8 @@ git add .dev-tools
 # Optional: auto-commit
 read -p "✅ Staged .dev-tools update. Commit it now? [y/N]: " confirm
 if [[ "$confirm" =~ ^[Yy]$ ]]; then
-  git commit -m "Update dev-tools submodule"
+  git commit -m "chore: update dev-tools submodule"
   echo "✅ Committed dev-tools update."
 else
-  echo "ℹ️ You can now run: git commit -m 'Update dev-tools submodule'"
+  echo "ℹ️ You can now run: git commit -m 'chore: update dev-tools submodule'"
 fi
