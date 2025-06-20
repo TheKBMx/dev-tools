@@ -1,4 +1,4 @@
-.PHONY: start-feature finish-feature tag-release start-hotfix finish-hotfix update-dev-tools
+.PHONY: start-feature finish-feature release tag-release start-hotfix release-hotfix update-dev-tools
 
 start-feature:
 	@.dev-tools/scripts/start-feature.sh $(word 2, $(MAKECMDGOALS))
@@ -15,7 +15,7 @@ tag-release:
 start-hotfix:
 	@.dev-tools/scripts/start-hotfix.sh $(word 2, $(MAKECMDGOALS))
 
-hotfix:
+release-hotfix:
 	@.dev-tools/scripts/release-hotfix.sh $(word 2, $(MAKECMDGOALS))
 
 update-dev-tools:
