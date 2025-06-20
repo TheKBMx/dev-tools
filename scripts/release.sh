@@ -52,7 +52,8 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 fi
 
 # Update VERSION file
-.dev-tools/scripts/apply-version.sh "$VERSION"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"$SCRIPT_DIR/apply-version.sh" "$VERSION"
 
 # Commit, tag, push
 git commit -m "chore: release v$VERSION"

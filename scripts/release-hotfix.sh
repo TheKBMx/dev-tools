@@ -25,7 +25,8 @@ PATCH=$((PATCH + 1))
 VERSION="$MAJOR.$MINOR.$PATCH"
 
 # Update VERSION file
-.dev-tools/scripts/apply-version.sh "$VERSION"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"$SCRIPT_DIR/apply-version.sh" "$VERSION"
 
 # Commit, tag, push
 git commit -m "chore: hotfix release v$VERSION"

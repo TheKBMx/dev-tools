@@ -48,7 +48,8 @@ VERSION="$MAJOR.$MINOR.$PATCH"
 git checkout main
 git pull origin main
 
-.dev-tools/scripts/apply-version.sh "$VERSION"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"$SCRIPT_DIR/apply-version.sh" "$VERSION"
 
 # Tag and push
 git commit -m "chore: release v$VERSION"
