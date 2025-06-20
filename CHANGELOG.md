@@ -1,3 +1,7 @@
+## v1.6.1 - 2025-06-20
+
+- fix: fixed the Makefile with correct targets (Chris Blakey)
+
 ## v1.6.0 - 2025-06-20
 
 - feat: updated hotfix to relase with versions, added versions script (Chris Blakey)
