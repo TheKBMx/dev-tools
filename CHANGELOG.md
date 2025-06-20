@@ -1,3 +1,10 @@
+## v1.6.2 - 2025-06-20
+
+- fix: updated makefile to work in any repo (Chris Blakey)
+- fix: updated makefile to work in any repo (Chris Blakey)
+- fix: path to apply-versions.sh to allow it to work in source repo (Chris Blakey)
+- chore: updated README.md with more integration details' (Chris Blakey)
+
 ## v1.6.1 - 2025-06-20
 
 - fix: fixed the Makefile with correct targets (Chris Blakey)
