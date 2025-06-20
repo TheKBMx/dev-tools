@@ -1,3 +1,7 @@
+## v1.6.5 - 2025-06-20
+
+- fix: force git fetch tags (Chris Blakey)
+
 ## v1.6.4 - 2025-06-20
 
 - fix: fetch remote tags for latest version (Chris Blakey)
