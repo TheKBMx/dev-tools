@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+# Checkout main
+git checkout main
+git pull origin main
+
 # Prompt for release type using select menu
 PS3="Select release type: "
 select RELEASE_TYPE in MAJOR MINOR PATCH; do
@@ -43,10 +47,6 @@ case "$RELEASE_TYPE" in
 esac
 
 VERSION="$MAJOR.$MINOR.$PATCH"
-
-# Checkout main
-git checkout main
-git pull origin main
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 "$SCRIPT_DIR/apply-version.sh" "$VERSION"
