@@ -15,8 +15,8 @@ tag-release:
 start-hotfix:
 	@.dev-tools/scripts/start-hotfix.sh $(word 2, $(MAKECMDGOALS))
 
-finish-hotfix:
-	@.dev-tools/scripts/finish-hotfix.sh $(word 2, $(MAKECMDGOALS))
+hotfix:
+	@.dev-tools/scripts/release-hotfix.sh $(word 2, $(MAKECMDGOALS))
 
 update-dev-tools:
 	@.dev-tools/scripts/update-dev-tools.sh

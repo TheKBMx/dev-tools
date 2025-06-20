@@ -36,9 +36,10 @@ The shared `Makefile` provides the following targets:
 - Creates a new `hotfix/fix-name` branch from `main`
 - Switches to the new branch
 
-### `make finish-hotfix fix-name`
+### `make release-hotfix fix-name`
 
 - Merges `hotfix/fix-name` into `main` and `qa`
+- Version is auto updated based on the current version
 - Pushes the update to remote
 
 ### `make update-dev-tools`

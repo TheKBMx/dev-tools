@@ -52,24 +52,11 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 fi
 
 # Update VERSION file
-echo "$VERSION" > VERSION
-git add VERSION
-
-# Prepend to CHANGELOG.md
-touch CHANGELOG.md
-TEMP_CHANGELOG=$(mktemp)
-echo "## v$VERSION - $(date +%Y-%m-%d)" > "$TEMP_CHANGELOG"
-echo "" >> "$TEMP_CHANGELOG"
-git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> "$TEMP_CHANGELOG"
-printf "\n\n" >> "$TEMP_CHANGELOG"
-cat CHANGELOG.md >> "$TEMP_CHANGELOG"
-mv "$TEMP_CHANGELOG" CHANGELOG.md
-git add CHANGELOG.md
+.dev-tools/scripts/apply-version.sh "$VERSION"
 
 # Commit, tag, push
 git commit -m "chore: release v$VERSION"
 git tag -a "v$VERSION" -m "Release v$VERSION"
-git push origin main
-git push origin "v$VERSION"
+git push origin main "v$VERSION"
 
 echo "✅ Released v$VERSION: merged QA, tagged, and updated changelog."

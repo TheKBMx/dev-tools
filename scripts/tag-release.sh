@@ -48,26 +48,11 @@ VERSION="$MAJOR.$MINOR.$PATCH"
 git checkout main
 git pull origin main
 
-# Write version
-echo "$VERSION" > VERSION
-git add VERSION
-
-# Generate changelog
-TEMP_CHANGELOG=$(mktemp)
-echo "## v$VERSION - $(date +%Y-%m-%d)" > "$TEMP_CHANGELOG"
-echo "" >> "$TEMP_CHANGELOG"
-git log $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD --pretty=format:"- %s (%an)" >> "$TEMP_CHANGELOG"
-echo "" >> "$TEMP_CHANGELOG"
-echo "" >> "$TEMP_CHANGELOG"
-cat CHANGELOG.md >> "$TEMP_CHANGELOG"
-mv "$TEMP_CHANGELOG" CHANGELOG.md
-
-git add CHANGELOG.md
-git commit -m "chore: release v$VERSION"
+.dev-tools/scripts/apply-version.sh "$VERSION"
 
 # Tag and push
+git commit -m "chore: release v$VERSION"
 git tag -a "v$VERSION" -m "Release v$VERSION"
-git push origin main
-git push origin "v$VERSION"
+git push origin main "v$VERSION"
 
 echo "✅ Tagged v$VERSION, updated VERSION and CHANGELOG.md"
