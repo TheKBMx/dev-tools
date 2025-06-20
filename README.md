@@ -75,6 +75,22 @@ In each service repo:
    make update-dev-tools
    ```
 
+## Cloning Repository
+
+If you are cloning a repo that already has integrated the sub modeule you must do so as follows.
+
+```bash
+git clone --recurse-submodules https://github.com/TheKBMx/ladybird-api-app.git`
+```
+
+If you already have the repo locally and the integration has just happened
+
+```bash
+git checkout main
+git pull origin main
+git submodule update --init --recursive
+```
+
 ## 🔐 Notes
 
 - All scripts live in `./scripts/` and are automatically marked as executable.
