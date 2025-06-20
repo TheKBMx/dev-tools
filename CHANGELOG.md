@@ -1,3 +1,7 @@
+## v1.6.0 - 2025-06-20
+
+- feat: updated hotfix to relase with versions, added versions script (Chris Blakey)
+
 ## v1.5.2 - 2025-06-19
 
 - fix: updated commit message for updating submodule (Chris Blakey)
