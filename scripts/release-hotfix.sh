@@ -17,6 +17,7 @@ git pull origin qa
 git merge --no-ff hotfix/$HOTFIX_NAME -m "Merge hotfix/$HOTFIX_NAME into qa"
 
 # Auto-increment PATCH version
+git fetch --tags
 LATEST_TAG=$(git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
 [ -z "$LATEST_TAG" ] && LATEST_TAG="v0.0.0"
 VERSION_NUM=${LATEST_TAG#v}

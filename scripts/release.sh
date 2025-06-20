@@ -22,6 +22,7 @@ done
 RELEASE_TYPE=$(echo "$RELEASE_TYPE" | tr '[:lower:]' '[:upper:]')
 
 # Get latest tag
+git fetch --tags
 LATEST_TAG=$(git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
 if [ -z "$LATEST_TAG" ]; then
   LATEST_TAG="v0.0.0"
