@@ -1,3 +1,7 @@
+## v1.6.3 - 2025-06-20
+
+- fix: move git pull first in tag-release (Chris Blakey)
+
 ## v1.6.2 - 2025-06-20
 
 - fix: updated makefile to work in any repo (Chris Blakey)
