@@ -1,3 +1,7 @@
+## v1.6.4 - 2025-06-20
+
+- fix: fetch remote tags for latest version (Chris Blakey)
+
 ## v1.6.3 - 2025-06-20
 
 - fix: move git pull first in tag-release (Chris Blakey)
