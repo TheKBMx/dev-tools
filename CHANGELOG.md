@@ -1,3 +1,7 @@
+## v1.6.6 - 2025-06-21
+
+- fix: issue with hotfix release to qa and main (Chris Blakey)
+
 ## v1.6.5 - 2025-06-20
 
 - fix: force git fetch tags (Chris Blakey)
