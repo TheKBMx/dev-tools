@@ -1,110 +1,164 @@
-# 🛠️ dev-tools
+# Dev Tools
 
-This repository contains shared developer tooling used across multiple services, including Git automation scripts and a common Makefile. It standardizes how we manage feature branches, QA merges, and release tagging.
+A collection of development and deployment tools for managing releases, features, and hotfixes across multiple repositories.
 
-## 📦 Included Make Targets
+## Features
 
-The shared `Makefile` provides the following targets:
+- **Release Management**: Automated version bumping, tagging, and release creation
+- **Feature Branch Deployments**: Deploy feature branches as separate Cloud Run services with URLs like `app-my-feature.spinplates.io`
+- **Hotfix Management**: Quick hotfix creation and deployment
+- **Multi-Repository Support**: Manage releases across multiple related repositories
 
-### `make start-feature your-feature-name`
+## Quick Start
 
-- Creates a new `feature/your-feature-name` branch from `main`
-- Switches to the new branch
+### Feature Branch Deployments
 
-### `make finish-feature your-feature-name`
-
-- Merges `feature/your-feature-name` into `qa`
-- Pushes the update to remote
-
-### `make release`
-
-- Merges qa into main
-- Tags the current `main` branch with a SemVer version
-- Version is auto updated based on the current version
-- Must select what type of release it is for correct version.
-- Pushes the release and tag to the remote repository
-
-### `make tag-release`
-
-- Tags the current `main` branch with a SemVer version
-- Version is auto updated based on the current version
-- Must select what type of release it is for correct version.
-- Pushes the tag to the remote repository
-
-### `make start-hotfix fix-name`
-
-- Creates a new `hotfix/fix-name` branch from `main`
-- Switches to the new branch
-
-### `make release-hotfix fix-name`
-
-- Merges `hotfix/fix-name` into `main` and `qa`
-- Version is auto updated based on the current version
-- Pushes the update to remote
-
-### `make update-dev-tools`
-
-- Updates the dev-tools submodule locally
-- Optionally push changes
-
-## 🧩 Integration Instructions
-
-In each service repo:
-
-1. Add this repo as a submodule:
-
-   ```bash
-   git submodule add https://github.com/TheKBMx/dev-tools.git .dev-tools
-   ```
-
-2. Include the shared Makefile in your project Makefile:
-
-   ```makefile
-   include .dev-tools/Makefile
-   ```
-
-3. Run `make` commands as usual:
-
-   ```bash
-   make start-feature name=my-new-feature
-   ```
-
-4. To update the shared tools:
-
-   ```bash
-   make update-dev-tools
-   ```
-
-## Cloning Repository
-
-If you are cloning a repo that already has integrated the sub modeule you must do so as follows.
+Deploy feature branches as separate Cloud Run services with automatic URL generation:
 
 ```bash
-git clone --recurse-submodules https://github.com/TheKBMx/ladybird-api-app.git`
+# Set up the infrastructure (one-time)
+./scripts/setup-feature-loadbalancer.sh
+
+# Set up feature deployment in your web-app repo
+cp templates/cloudbuild-feature.yaml cloudbuild-feature.yaml
+
+# Deploy a feature
+./scripts/deploy-feature.sh my-new-feature
+
+# Clean up when done
+./scripts/cleanup-feature.sh my-new-feature
 ```
 
-If you already have the repo locally and the integration has just happened
+Your feature will be available at: `https://app-my-new-feature.spinplates.io`
+
+### Release Management
 
 ```bash
-git checkout main
-git pull origin main
-git submodule update --init --recursive
+# Start a new release
+./scripts/release.sh
+
+# Create a hotfix
+./scripts/release-hotfix.sh
+
+# Apply version to all repos
+./scripts/apply-version.sh
 ```
 
-## 🔐 Notes
+## Available Scripts
 
-- All scripts live in `./scripts/` and are automatically marked as executable.
-- Do **not** modify this repo per project — instead, contribute improvements here for all teams to benefit.
-- Each consuming project should pin to a specific commit or tag for stability.
+### Feature Deployment Scripts
 
-## 🤝 Contributing
+- `setup-feature-loadbalancer.sh` - Set up the load balancer and proxy for feature deployments
+- `deploy-feature.sh` - Deploy a feature branch to Cloud Run
+- `cleanup-feature.sh` - Remove a feature deployment
 
-If you'd like to add a new script or Make target, open a PR with:
+### Release Management Scripts
 
-- A clear purpose
-- Reusability across services
-- Minimal assumptions about the host repo
+- `release.sh` - Start a new release
+- `release-hotfix.sh` - Create a hotfix release
+- `apply-version.sh` - Apply version to all repositories
+- `tag-release.sh` - Tag and push a release
+- `finish-feature.sh` - Finish a feature branch
 
----
+### Utility Scripts
 
-Happy automating! 💻
+- `update-dev-tools.sh` - Update this dev-tools repository
+- `start-feature.sh` - Start a new feature branch
+- `start-hotfix.sh` - Start a new hotfix branch
+
+## Architecture
+
+### Feature Deployments
+
+The feature deployment system provides:
+
+- **Isolated Environments**: Each feature gets its own Cloud Run service
+- **Automatic URLs**: Features are accessible at `app-<feature-name>.spinplates.io`
+- **Production Safety**: Complete isolation from production environments
+- **Easy Cleanup**: Simple commands to remove feature deployments
+
+```
+User Request: app-my-feature.spinplates.io
+    ↓
+Cloud Load Balancer (SSL termination)
+    ↓
+Feature Proxy Service
+    ↓
+Cloud Run Service: web-app-my-feature
+```
+
+### URLs
+
+- **Production**: `https://app.spinplates.io` (existing)
+- **QA**: `https://app-qa.spinplates.io` (existing)
+- **Dev**: `https://app-dev.spinplates.io` (existing)
+- **Features**: `https://app-<feature-name>.spinplates.io` (new)
+
+## Configuration
+
+### Prerequisites
+
+- Google Cloud SDK installed and configured
+- Access to a GCP project with Cloud Run and Load Balancer APIs enabled
+- DNS access for `*.spinplates.io` domain
+
+### Environment Variables
+
+The scripts use your current `gcloud` configuration for:
+- Project ID
+- Region (defaults to `us-central1`)
+- Authentication
+
+## Usage Examples
+
+### Complete Feature Workflow
+
+```bash
+# 1. Start a new feature
+./scripts/start-feature.sh user-profile
+
+# 2. Make changes and commit
+git add .
+git commit -m "Add user profile page"
+
+# 3. Deploy the feature
+./scripts/deploy-feature.sh user-profile
+
+# 4. Share the URL with your team
+# https://app-user-profile.spinplates.io
+
+# 5. Clean up when done
+./scripts/cleanup-feature.sh user-profile
+```
+
+### Release Workflow
+
+```bash
+# 1. Start a release
+./scripts/release.sh
+
+# 2. Apply version to all repos
+./scripts/apply-version.sh
+
+# 3. Tag and push
+./scripts/tag-release.sh
+```
+
+## Documentation
+
+- [Feature Deployment Guide](FEATURE_DEPLOYMENT.md) - Detailed guide for feature branch deployments
+- [Makefile](Makefile) - Available make targets and shortcuts
+
+## Contributing
+
+This repository is used as a submodule in multiple projects. To update:
+
+1. Make changes to the scripts
+2. Commit and push to this repository
+3. Update the submodule in dependent repositories:
+   ```bash
+   git submodule update --remote dev-tools
+   git add dev-tools
+   git commit -m "Update dev-tools"
+   git push
+   ```
