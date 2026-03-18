@@ -1,3 +1,9 @@
+## v1.7.0 - 2026-03-18
+
+- fix: handle missing remote qa branch in prepare-release (Chris Blakey)
+- feat: Linear-integrated PR-first workflow (Chris Blakey)
+- docs: add CLAUDE.md for Claude Code guidance (Chris Blakey)
+
 ## v1.6.6 - 2025-06-21
 
 - fix: issue with hotfix release to qa and main (Chris Blakey)
