@@ -1,3 +1,8 @@
+## v1.7.1 - 2026-03-18
+
+- Merge pla-readme-hotfix-test into main (emergency hotfix) (Chris Blakey)
+- docs: update readme with tag-main and release workflow changes (Chris Blakey)
+
 ## v1.7.0 - 2026-03-18
 
 - fix: handle missing remote qa branch in prepare-release (Chris Blakey)

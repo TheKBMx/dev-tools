@@ -42,7 +42,7 @@ Pushes `qa` and opens a PR from `qa` to `main` via the `gh` CLI. Run this after 
 
 ### `make tag-main`
 
-Reads the `VERSION` file on `main`, creates an annotated git tag `vX.Y.Z`, and pushes it. Run this after the release PR is merged to main. This triggers your Cloud Build deploy pipeline.
+Switches to `main`, pulls, reads the `VERSION` file, creates an annotated git tag `vX.Y.Z`, and pushes it. Run this after the release PR is merged to main. This triggers your Cloud Build deploy pipeline. Can be run from any branch.
 
 > Once GitHub Actions auto-tagging is configured, this becomes an optional fallback.
 
@@ -83,7 +83,6 @@ git checkout qa && git pull origin qa
 make prepare-release                  # bump version, update changelog
 make pr-main                          # open release PR qa → main
 # get PR reviewed and merged in GitHub
-git checkout main && git pull
 make tag-main                         # tag the release → triggers Cloud Build
 ```
 
