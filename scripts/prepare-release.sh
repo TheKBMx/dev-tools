@@ -25,7 +25,9 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
   exit 1
 fi
 
-git pull origin qa
+if git ls-remote --exit-code --heads origin qa &>/dev/null; then
+  git pull origin qa
+fi
 
 git fetch --tags --force
 LATEST_TAG=$(git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
