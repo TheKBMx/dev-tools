@@ -1,53 +1,109 @@
 # 🛠️ dev-tools
 
-This repository contains shared developer tooling used across multiple services, including Git automation scripts and a common Makefile. It standardizes how we manage feature branches, QA merges, and release tagging.
+Shared developer tooling used across multiple services. Provides Git automation scripts and a common Makefile that standardizes the Linear-integrated, PR-first development workflow.
 
-## 📦 Included Make Targets
+## Prerequisites
 
-The shared `Makefile` provides the following targets:
+- **Git**
+- **`gh` CLI** — required for `make pr-qa` and `make pr-main`. Install from [cli.github.com](https://cli.github.com/) and authenticate with `gh auth login`.
 
-### `make start-feature your-feature-name`
+## Make Targets
 
-- Creates a new `feature/your-feature-name` branch from `main`
-- Switches to the new branch
+### `make start-issue <linear-branch-name>`
 
-### `make finish-feature your-feature-name`
+Creates a branch using the exact Linear-generated name (e.g. `pla-48-build-airflow-dag`), checking out and pulling `main` first, then pushing with tracking. Use the branch name exactly as Linear shows it to keep automatic issue linking working.
 
-- Merges `feature/your-feature-name` into `qa`
-- Pushes the update to remote
+```bash
+make start-issue pla-48-build-airflow-dag
+```
 
-### `make release`
+### `make pr-qa`
 
-- Merges qa into main
-- Tags the current `main` branch with a SemVer version
-- Version is auto updated based on the current version
-- Must select what type of release it is for correct version.
-- Pushes the release and tag to the remote repository
+Pushes your current branch and opens a PR targeting `qa` via the `gh` CLI. Run this when your feature is ready for QA review. Must not be run from `main` or `qa`.
 
-### `make tag-release`
+### `make prepare-release [patch|minor|major]`
 
-- Tags the current `main` branch with a SemVer version
-- Version is auto updated based on the current version
-- Must select what type of release it is for correct version.
-- Pushes the tag to the remote repository
+Run from the `qa` branch when qa is ready for production. Defaults to a `patch` bump.
 
-### `make start-hotfix fix-name`
+- Validates you are on `qa` with a clean working tree
+- Computes the next semantic version
+- Updates `VERSION` and prepends an entry to `CHANGELOG.md`
+- Commits `chore: prepare release vX.Y.Z` and pushes `qa`
 
-- Creates a new `hotfix/fix-name` branch from `main`
-- Switches to the new branch
+```bash
+make prepare-release          # patch bump (default)
+make prepare-release minor    # minor bump
+make prepare-release major    # major bump
+```
 
-### `make release-hotfix fix-name`
+### `make pr-main`
 
-- Merges `hotfix/fix-name` into `main` and `qa`
-- Version is auto updated based on the current version
-- Pushes the update to remote
+Pushes `qa` and opens a PR from `qa` to `main` via the `gh` CLI. Run this after `make prepare-release`.
+
+### `make tag-main`
+
+Reads the `VERSION` file on `main`, creates an annotated git tag `vX.Y.Z`, and pushes it. Run this after the release PR is merged to main. This triggers your Cloud Build deploy pipeline.
+
+> Once GitHub Actions auto-tagging is configured, this becomes an optional fallback.
+
+### `make sync-qa`
+
+Merges `main` into `qa` and pushes. Use this after a hotfix PR is merged to `main` via the normal PR flow, to keep `qa` in sync.
+
+### `make sync-main`
+
+Merges `main` into your current feature branch. Does not push — review the merge result before pushing. Use this to keep your branch up to date with production.
+
+### `make release-hotfix`
+
+**Emergency use only.** Run from your Linear hotfix branch. Directly merges the current branch into `main`, bumps the patch version, tags, pushes `main`, then merges `main` back into `qa` and pushes `qa`. Bypasses the normal PR flow.
 
 ### `make update-dev-tools`
 
-- Updates the dev-tools submodule locally
-- Optionally push changes
+Updates the dev-tools submodule to the latest `main` and optionally commits the update.
 
-## 🧩 Integration Instructions
+---
+
+## Typical Workflows
+
+### Feature Development
+
+```bash
+make start-issue pla-48-my-feature   # create branch from main
+# ... do your work, commit, push ...
+make sync-main                        # pull in latest main if needed
+make pr-qa                            # open PR to qa for review
+# merge PR in GitHub
+```
+
+### Release to Production
+
+```bash
+git checkout qa && git pull origin qa
+make prepare-release                  # bump version, update changelog
+make pr-main                          # open release PR qa → main
+# get PR reviewed and merged in GitHub
+git checkout main && git pull
+make tag-main                         # tag the release → triggers Cloud Build
+```
+
+### Emergency Hotfix
+
+```bash
+make start-issue pla-91-fix-prod-login   # branch from main
+# ... fix and commit ...
+make release-hotfix                       # merge to main, tag, sync qa
+```
+
+### After a Hotfix PR Merges to Main (Non-Emergency)
+
+```bash
+make sync-qa    # pull the hotfix into qa
+```
+
+---
+
+## Integration Instructions
 
 In each service repo:
 
@@ -63,48 +119,33 @@ In each service repo:
    include .dev-tools/Makefile
    ```
 
-3. Run `make` commands as usual:
-
-   ```bash
-   make start-feature name=my-new-feature
-   ```
-
-4. To update the shared tools:
+3. To update the shared tools:
 
    ```bash
    make update-dev-tools
    ```
 
-## Cloning Repository
-
-If you are cloning a repo that already has integrated the sub modeule you must do so as follows.
+## Cloning a Repository with the Submodule
 
 ```bash
-git clone --recurse-submodules https://github.com/TheKBMx/ladybird-api-app.git`
+git clone --recurse-submodules https://github.com/TheKBMx/your-repo.git
 ```
 
-If you already have the repo locally and the integration has just happened
+If you already have the repo locally and the submodule was just added:
 
 ```bash
-git checkout main
-git pull origin main
+git checkout main && git pull origin main
 git submodule update --init --recursive
 ```
 
-## 🔐 Notes
-
-- All scripts live in `./scripts/` and are automatically marked as executable.
-- Do **not** modify this repo per project — instead, contribute improvements here for all teams to benefit.
-- Each consuming project should pin to a specific commit or tag for stability.
-
-## 🤝 Contributing
-
-If you'd like to add a new script or Make target, open a PR with:
-
-- A clear purpose
-- Reusability across services
-- Minimal assumptions about the host repo
-
 ---
 
-Happy automating! 💻
+## Notes
+
+- All scripts live in `./scripts/` and are marked as executable.
+- Do not modify this repo per project — contribute improvements here for all teams.
+- Each consuming project should pin to a specific commit or tag for stability.
+
+## Contributing
+
+Open a PR with a clear purpose, reusable across services, and minimal assumptions about the host repo.
