@@ -100,6 +100,41 @@ make start-issue pla-91-fix-prod-login   # branch from main
 make release-hotfix                       # merge to main, tag, deploy
 ```
 
+### Releasing One of Multiple Merged Features
+
+When two features are both on `main` but you only want to promote one to production, you have two options.
+
+**Option 1 — Don't merge the second feature yet (preferred)**
+
+Hold the second PR as approved-but-not-merged until the first feature is released. Merge sequentially, release sequentially.
+
+```
+Feature X merges → QA looks good → make release → prod
+Feature Y merges → QA → make release → prod
+```
+
+This is the right default. Small, frequent releases mean features don't queue for long.
+
+**Option 2 — Revert Y, release X, re-apply Y**
+
+If both features have already merged and you need to hold one back:
+
+```bash
+# 1. Revert Y from main
+git revert <Y-merge-sha>        # creates a clean revert commit
+git push origin main            # QA now reflects X only
+
+# 2. Release X to prod
+make release
+
+# 3. When Y is ready, undo the revert
+git revert <revert-commit-sha>  # re-applies Y
+git push origin main
+make release
+```
+
+This works cleanest with **squash merges** — each PR is a single commit, so the revert is surgical. Note that the prod deploy for X will be from a state that QA didn't test explicitly (Y is absent), so a quick smoke test is worthwhile before tagging.
+
 ---
 
 ## Integration Instructions
