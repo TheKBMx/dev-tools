@@ -1,66 +1,68 @@
-# 🛠️ dev-tools
+# dev-tools
 
-Shared developer tooling used across multiple services. Provides Git automation scripts and a common Makefile that standardizes the Linear-integrated, PR-first development workflow.
+Shared developer tooling used across multiple services. Provides Git automation scripts and a common Makefile that standardise a Linear-integrated, GitHub Flow development workflow.
+
+## How It Works
+
+`main` is the only long-lived branch and is always deployable.
+
+- **Merging to `main`** → auto-deploys to QA (Cloud Build trigger on branch push)
+- **Pushing a version tag** → deploys to production (Cloud Build trigger on tag push)
+
+There is no `qa` branch, no `release/` branches.
 
 ## Prerequisites
 
 - **Git**
-- **`gh` CLI** — required for `make pr-qa` and `make pr-main`. Install from [cli.github.com](https://cli.github.com/) and authenticate with `gh auth login`.
+- **`gh` CLI** — required for `make pr`. Install from [cli.github.com](https://cli.github.com/) and authenticate with `gh auth login`.
 
 ## Make Targets
 
 ### `make start-issue <linear-branch-name>`
 
-Creates a branch using the exact Linear-generated name (e.g. `pla-48-build-airflow-dag`), checking out and pulling `main` first, then pushing with tracking. Use the branch name exactly as Linear shows it to keep automatic issue linking working.
+Creates a branch from `main` using the exact Linear-generated name (e.g. `pla-48-build-airflow-dag`). Uses the exact name to keep automatic Linear issue linking working.
 
 ```bash
 make start-issue pla-48-build-airflow-dag
 ```
 
-### `make pr-qa`
+### `make pr`
 
-Pushes your current branch and opens a PR targeting `qa` via the `gh` CLI. Run this when your feature is ready for QA review. Must not be run from `main` or `qa`.
+Pushes your current branch and opens a PR to `main` via the `gh` CLI. Checks for an existing PR first to avoid duplicates.
 
-### `make prepare-release [patch|minor|major]`
+### `make release [patch|minor|major]`
 
-Run from the `qa` branch when qa is ready for production. Defaults to a `patch` bump.
+Cuts a release from `main`. Defaults to `patch`.
 
-- Validates you are on `qa` with a clean working tree
-- Computes the next semantic version
-- Updates `VERSION` and prepends an entry to `CHANGELOG.md`
-- Commits `chore: prepare release vX.Y.Z` and pushes `qa`
+- Validates you are on `main` with a clean working tree
+- Bumps the semantic version in `VERSION`
+- Prepends an entry to `CHANGELOG.md` from commits since the last tag
+- Commits `chore: release vX.Y.Z`, creates an annotated tag, pushes both
+- The tag push triggers Cloud Build to deploy to production
 
 ```bash
-make prepare-release          # patch bump (default)
-make prepare-release minor    # minor bump
-make prepare-release major    # major bump
+make release            # patch bump (default)
+make release minor
+make release major
 ```
 
-### `make pr-main`
-
-Pushes `qa` and opens a PR from `qa` to `main` via the `gh` CLI. Run this after `make prepare-release`.
-
-### `make tag-main`
-
-Switches to `main`, pulls, reads the `VERSION` file, creates an annotated git tag `vX.Y.Z`, and pushes it. Run this after the release PR is merged to main. This triggers your Cloud Build deploy pipeline. Can be run from any branch.
-
-> Once GitHub Actions auto-tagging is configured, this becomes an optional fallback.
-
-### `make sync-qa`
-
-Merges `main` into `qa` and pushes. Use this after a hotfix PR is merged to `main` via the normal PR flow, to keep `qa` in sync.
+You can also trigger a release without touching the command line via **GitHub Actions → Release → Run workflow** and selecting the bump type from the dropdown.
 
 ### `make sync-main`
 
-Merges `main` into your current feature branch. Does not push — review the merge result before pushing. Use this to keep your branch up to date with production.
+Merges `main` into your current feature branch. Does not push — review the result before pushing.
 
 ### `make release-hotfix`
 
-**Emergency use only.** Run from your Linear hotfix branch. Directly merges the current branch into `main`, bumps the patch version, tags, pushes `main`, then merges `main` back into `qa` and pushes `qa`. Bypasses the normal PR flow.
+**Emergency use only.** Run from your hotfix branch. Merges directly to `main`, bumps the patch version, tags, and pushes — bypassing the normal PR and QA review flow.
 
 ### `make update-dev-tools`
 
-Updates the dev-tools submodule to the latest `main` and optionally commits the update.
+Updates the dev-tools submodule to latest `main` and optionally commits the update.
+
+### `make setup`
+
+Copies workflow templates into the consuming repo's `.github/workflows/`. Run once when first adding dev-tools as a submodule.
 
 ---
 
@@ -69,44 +71,42 @@ Updates the dev-tools submodule to the latest `main` and optionally commits the 
 ### Feature Development
 
 ```bash
-make start-issue pla-48-my-feature   # create branch from main
-# ... do your work, commit, push ...
+make start-issue pla-48-my-feature   # branch from main
+# ... work, commit, push ...
 make sync-main                        # pull in latest main if needed
-make pr-qa                            # open PR to qa for review
-# merge PR in GitHub
+make pr                               # open PR to main
+# PR reviewed + merged → QA auto-deploys
 ```
 
-### Release to Production
+### Releasing to Production
+
+Once you've reviewed QA, cut a release from `main`:
 
 ```bash
-git checkout qa && git pull origin qa
-make prepare-release                  # bump version, update changelog
-make pr-main                          # open release PR qa → main
-# get PR reviewed and merged in GitHub
-make tag-main                         # tag the release → triggers Cloud Build
+# Option A: command line
+make release                         # or: make release minor / major
+
+# Option B: GitHub UI
+# Actions → Release → Run workflow → choose bump type → Run
 ```
+
+The tag push triggers Cloud Build to deploy to production.
 
 ### Emergency Hotfix
 
 ```bash
 make start-issue pla-91-fix-prod-login   # branch from main
 # ... fix and commit ...
-make release-hotfix                       # merge to main, tag, sync qa
-```
-
-### After a Hotfix PR Merges to Main (Non-Emergency)
-
-```bash
-make sync-qa    # pull the hotfix into qa
+make release-hotfix                       # merge to main, tag, deploy
 ```
 
 ---
 
 ## Integration Instructions
 
-In each service repo:
+### Adding to a new repo
 
-1. Add this repo as a submodule:
+1. Add as a submodule:
 
    ```bash
    git submodule add https://github.com/TheKBMx/dev-tools.git .dev-tools
@@ -118,33 +118,50 @@ In each service repo:
    include .dev-tools/Makefile
    ```
 
-3. To update the shared tools:
+3. Copy the workflow templates:
 
    ```bash
-   make update-dev-tools
+   make setup
+   git add .github/workflows && git commit -m "chore: add dev-tools workflow templates"
    ```
 
-## Cloning a Repository with the Submodule
+4. Open `.github/workflows/ci.yml` and add your project-specific CI steps.
+
+5. Set up two Cloud Build triggers in GCP:
+
+   | Trigger | Event | Filter | Deploys to |
+   |---|---|---|---|
+   | `deploy-qa` | Push to branch | `^main$` | QA |
+   | `deploy-prod` | Push new tag | `^v[0-9]+\.[0-9]+\.[0-9]+$` | Production |
+
+6. *(Optional)* To allow the Release GitHub Action to push to `main` without a PAT, go to **Settings → Branches → main protection rule** and add `github-actions[bot]` to the bypass list. Alternatively, store a PAT as `RELEASE_PAT` and update the `release.yml` workflow to use it.
+
+### Cloning a repo that uses dev-tools
 
 ```bash
 git clone --recurse-submodules https://github.com/TheKBMx/your-repo.git
 ```
 
-If you already have the repo locally and the submodule was just added:
+If you already have the repo locally:
 
 ```bash
-git checkout main && git pull origin main
 git submodule update --init --recursive
+```
+
+### Keeping dev-tools up to date
+
+```bash
+make update-dev-tools
 ```
 
 ---
 
 ## Notes
 
-- All scripts live in `./scripts/` and are marked as executable.
-- Do not modify this repo per project — contribute improvements here for all teams.
-- Each consuming project should pin to a specific commit or tag for stability.
+- All scripts live in `./scripts/` and are marked executable.
+- Do not modify this repo per-project — contribute improvements here so all teams benefit.
+- Consuming repos should pin to a specific commit or tag for stability.
 
 ## Contributing
 
-Open a PR with a clear purpose, reusable across services, and minimal assumptions about the host repo.
+Open a PR with a clear purpose. Changes must be reusable across all consuming services and make no assumptions about the host repo's structure.
