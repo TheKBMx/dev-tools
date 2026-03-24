@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # ------------------------------------------------------------
+      # Add your project-specific CI steps below.
+      # Examples:
+      #
+      # Node / Next.js:
+      #   - uses: actions/setup-node@v4
+      #     with:
+      #       node-version: 20
+      #       cache: npm
+      #   - run: npm ci
+      #   - run: npm run lint
+      #   - run: npm test
+      #
+      # Python:
+      #   - uses: actions/setup-python@v5
+      #     with:
+      #       python-version: '3.12'
+      #   - run: pip install -r requirements.txt
+      #   - run: pytest
+      # ------------------------------------------------------------
+
+      - name: Placeholder (replace with your CI steps)
+        run: echo "CI passed — add your project steps above"

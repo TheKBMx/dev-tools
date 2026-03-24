@@ -2,8 +2,8 @@
 set -e
 
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-if [ "$CURRENT_BRANCH" = "main" ] || [ "$CURRENT_BRANCH" = "qa" ]; then
-  echo "Error: sync-main is for feature branches. You are on '$CURRENT_BRANCH'."
+if [ "$CURRENT_BRANCH" = "main" ]; then
+  echo "Error: sync-main is for feature branches. You are on main."
   exit 1
 fi
 
