@@ -42,6 +42,7 @@ case "$BUMP_TYPE" in
 esac
 
 VERSION="$MAJOR.$MINOR.$PATCH"
+RELEASE_BRANCH="release/v$VERSION"
 
 CURRENT_VERSION=$(cat VERSION 2>/dev/null || echo "0.0.0")
 if [ "$CURRENT_VERSION" = "$VERSION" ]; then
@@ -56,14 +57,23 @@ if [ "$COMMIT_COUNT" -eq 0 ]; then
   exit 1
 fi
 
+if git show-ref --verify --quiet "refs/heads/$RELEASE_BRANCH" || git ls-remote --exit-code --heads origin "$RELEASE_BRANCH" &>/dev/null; then
+  echo "Error: branch '$RELEASE_BRANCH' already exists. Delete it before re-preparing."
+  exit 1
+fi
+
 echo "Preparing release v$VERSION ($BUMP_TYPE bump from $LATEST_TAG)..."
+echo "Creating release branch: $RELEASE_BRANCH"
+
+git checkout -b "$RELEASE_BRANCH"
 
 "$SCRIPT_DIR/apply-version.sh" "$VERSION"
 
 git commit -m "chore: prepare release v$VERSION"
-git push origin qa
+git push origin "$RELEASE_BRANCH"
 
-echo "✅ qa is ready at v$VERSION."
+echo "✅ Release branch '$RELEASE_BRANCH' is ready at v$VERSION."
+echo "   qa was not modified — no QA redeployment triggered."
 echo ""
 echo "Next step: open the release PR"
 echo "  make pr-main"
