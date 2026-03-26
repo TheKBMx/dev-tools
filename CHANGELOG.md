@@ -1,3 +1,8 @@
+## [2.0.1] - 2026-03-26
+
+- 5761593 fix: updated gitbuh actions with config
+
+
 ## [2.0.0] - 2026-03-26
 
 - 7c2767c fix: chmod for new scripts
