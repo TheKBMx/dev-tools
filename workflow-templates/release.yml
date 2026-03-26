@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump type'
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+# Required for pushing the version commit and tag to main.
+# In GitHub: Settings > Branches > main protection rule >
+# "Allow specified actors to bypass required pull requests" > add "github-actions[bot]"
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: true
+          # Using GITHUB_TOKEN. If your branch protection blocks bot pushes,
+          # replace with a PAT stored as a repo secret:
+          # token: ${{ secrets.RELEASE_PAT }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create release
+        run: bash .dev-tools/scripts/release.sh ${{ inputs.bump }}
