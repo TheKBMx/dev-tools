@@ -1,3 +1,12 @@
+## [2.0.0] - 2026-03-26
+
+- 7c2767c fix: chmod for new scripts
+- 31590f1 docs: add section on releasing one of multiple merged features
+- 59e21f7 docs: rewrite README for GitHub Flow architecture
+- b903eb6 feat: rearchitect to GitHub Flow — single main branch, tag-driven releases
+- dd23b71 fix: avoid QA redeployment during prepare-release
+
+
 ## v1.7.1 - 2026-03-18
 
 - Merge pla-readme-hotfix-test into main (emergency hotfix) (Chris Blakey)
