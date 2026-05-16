@@ -15,3 +15,6 @@ git checkout -b "$BRANCH"
 git push -u origin HEAD
 
 echo "✅ Created and tracking branch: $BRANCH"
+echo ""
+echo "Tip: if this change is risky to release, scaffold a feature flag with:"
+echo "  make flag-new <kebab-case-key>"

@@ -1,3 +1,10 @@
+## [Unreleased]
+
+- feat: feature-flag tooling (flags.yml, make flag-new/flag-sync/flag-list, JS + Python client wrappers)
+- feat: make setup takes <node|python> project type to install the right flag client
+- docs: add docs/feature-flags.md covering lifecycle, local override, and when to flag
+
+
 ## [2.0.1] - 2026-03-26
 
 - 5761593 fix: updated gitbuh actions with config

@@ -1,0 +1,18 @@
+# Feature flags declared by this service.
+#
+# Each flag is created/updated in PostHog by `make flag-sync`.
+# Rollout configuration (percentages, cohorts, etc.) is managed in PostHog —
+# this file only defines which flags exist and their local defaults.
+#
+# Schema:
+#   key            kebab-case identifier; also exposed locally as FLAG_<UPPER_SNAKE>
+#   description    one-line human description (shown in PostHog UI)
+#   owner          email of the dev responsible for cleanup
+#   created        YYYY-MM-DD
+#   issue          Linear issue ID (optional)
+#   default_local  bool returned when no env override is set and PostHog is unreachable
+#   cleanup_by     YYYY-MM-DD — forcing function; surfaced by Phase 2 audit tooling
+#
+# Add new entries via: make flag-new <kebab-case-key>
+
+flags: []

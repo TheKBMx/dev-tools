@@ -60,9 +60,21 @@ Merges `main` into your current feature branch. Does not push — review the res
 
 Updates the dev-tools submodule to latest `main` and optionally commits the update.
 
-### `make setup`
+### `make setup <node|python>`
 
-Copies workflow templates into the consuming repo's `.github/workflows/`. Run once when first adding dev-tools as a submodule.
+Copies workflow templates into `.github/workflows/` and feature-flag scaffolding (`flags.yml`, client wrapper) into the repo. Run once when first adding dev-tools as a submodule. Pass `node` for Node/Next.js projects, `python` for Python services.
+
+### `make flag-new <kebab-case-key>`
+
+Scaffolds a new feature flag entry in `flags.yml`. Fills in owner, date, and the current Linear issue (detected from branch name) automatically. See [docs/feature-flags.md](docs/feature-flags.md).
+
+### `make flag-sync`
+
+Syncs declared flags in `flags.yml` to PostHog (creates missing flags at 0% rollout, leaves existing flags untouched). Requires `POSTHOG_API_KEY` and `POSTHOG_PROJECT_ID` in env or `.env`.
+
+### `make flag-list`
+
+Shows local `flags.yml` entries alongside their current PostHog state, so you can spot drift.
 
 ---
 
@@ -153,11 +165,12 @@ This works cleanest with **squash merges** — each PR is a single commit, so th
    include .dev-tools/Makefile
    ```
 
-3. Copy the workflow templates:
+3. Copy the workflow templates and flag scaffolding:
 
    ```bash
-   make setup
-   git add .github/workflows && git commit -m "chore: add dev-tools workflow templates"
+   make setup node      # or: make setup python
+   git add .github/workflows flags.yml src/lib/flags.js  # adjust path for python
+   git commit -m "chore: add dev-tools scaffolding"
    ```
 
 4. Open `.github/workflows/ci.yml` and add your project-specific CI steps.

@@ -1,4 +1,4 @@
-.PHONY: start-issue pr release release-hotfix sync-main update-dev-tools setup
+.PHONY: start-issue pr release release-hotfix sync-main update-dev-tools setup flag-new flag-sync flag-list
 
 start-issue:
 	@SCRIPT_DIR="$$(cd "$$(dirname "$$(realpath $(lastword $(MAKEFILE_LIST)))")/scripts" && pwd)"; \
@@ -26,7 +26,19 @@ update-dev-tools:
 
 setup:
 	@SCRIPT_DIR="$$(cd "$$(dirname "$$(realpath $(lastword $(MAKEFILE_LIST)))")/scripts" && pwd)"; \
-	$$SCRIPT_DIR/setup.sh
+	$$SCRIPT_DIR/setup.sh $(word 2, $(MAKECMDGOALS))
+
+flag-new:
+	@SCRIPT_DIR="$$(cd "$$(dirname "$$(realpath $(lastword $(MAKEFILE_LIST)))")/scripts" && pwd)"; \
+	$$SCRIPT_DIR/flag-new.sh $(word 2, $(MAKECMDGOALS))
+
+flag-sync:
+	@SCRIPT_DIR="$$(cd "$$(dirname "$$(realpath $(lastword $(MAKEFILE_LIST)))")/scripts" && pwd)"; \
+	$$SCRIPT_DIR/flag-sync.sh
+
+flag-list:
+	@SCRIPT_DIR="$$(cd "$$(dirname "$$(realpath $(lastword $(MAKEFILE_LIST)))")/scripts" && pwd)"; \
+	$$SCRIPT_DIR/flag-list.sh
 
 %:
 	@:
